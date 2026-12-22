@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AH23 — Phone Accessories</title>
+<meta name="description" content="AH23 — phone accessories shop. Browse headphones, chargers, cables and more. Filter, view details, add to cart, order online. English, French, Arabic.">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6EC;--surface:#FFFFFF;--ink:#33231A;--muted:#7A6454;
+  --cobalt:#D9480F;--coral:#B93B09;--sun:#FFD23F;--mint:#3CCFA3;--line:#F0DCC6;
+  --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-pill:999px;
+  --shadow-sm:0 1px 3px rgba(120,60,20,.15);
+  --shadow-md:0 2px 6px rgba(120,60,20,.06),0 12px 28px rgba(120,60,20,.08);
+  --shadow-lg:0 4px 10px rgba(120,60,20,.08),0 18px 36px rgba(120,60,20,.14);
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:100}
+.skip:focus{left:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.langbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;padding:10px 0;background:rgba(255,246,236,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:16;background:rgba(255,246,236,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.navin{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.brand{font:800 1.5rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--cobalt);text-decoration:none;margin-inline-end:auto;letter-spacing:-.02em}
+.langright{display:flex;gap:8px;align-items:center}
+#langSel,#curSel{font:500 .9rem "DM Sans",system-ui,sans-serif;border:2px solid var(--cobalt);background:var(--surface);color:var(--cobalt);padding:6px 12px;border-radius:var(--r-pill);cursor:pointer}
+.cartbtn{font:500 .9rem "DM Sans",system-ui,sans-serif;border:2px solid var(--cobalt);background:var(--cobalt);color:#fff;padding:6px 16px;border-radius:var(--r-pill);cursor:pointer}
+.cartbtn:hover{background:var(--coral);border-color:var(--coral)}
+
+header.hero.wrap{width:100%;max-width:1120px;margin-top:8px;padding:40px 20px 24px;text-align:center}
+header.hero h1{font:800 clamp(3.2rem,11vw,6rem)/1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.02em;color:var(--ink)}
+header.hero p{max-width:46ch;color:var(--muted);font-size:1.1rem;margin:0 auto}
+
+.searchrow{display:flex;justify-content:center;margin-top:8px}
+.srch{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);padding:0 16px}
+.srch:focus-within{border-color:var(--cobalt)}
+.srch svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.srch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:12px 0;outline:0}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 24px;justify-content:center}
+.filters button{font:500 .95rem "DM Sans",system-ui,sans-serif;border:0;background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:var(--r-pill);cursor:pointer;box-shadow:var(--shadow-sm)}
+.filters button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;padding-bottom:48px}
+.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:32px 0}
+.card{position:relative;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-md);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.art{height:240px;display:grid;place-items:center;overflow:hidden;background:#FFEEDD}
+.art img{width:100%;height:100%;object-fit:cover}
+.art svg{width:96px;height:96px}
+.info{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h2{font:600 1.15rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:0}
+.info h2 a{color:inherit;text-decoration:none}
+.info h2 a::after{content:"";position:absolute;inset:0}
+.info h2 a:focus-visible{outline:none}
+.info p{margin:0;color:var(--muted);font-size:.95rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--cobalt)}
+.tag{font-size:.8rem;color:#8A4A1F;background:#FFF0E0;padding:3px 10px;border-radius:var(--r-pill)}
+.add{position:relative;z-index:1;margin-top:12px;width:100%;padding:12px 18px;font:500 .95rem "DM Sans",system-ui,sans-serif;background:var(--cobalt);color:#fff;border:0;border-radius:var(--r-pill);cursor:pointer}
+.add:hover{background:var(--coral)}
+
+.back{display:inline-block;margin-bottom:20px;background:var(--cobalt);color:#fff;font-weight:500;text-decoration:none;padding:10px 22px;border-radius:var(--r-pill)}
+.back:hover{background:var(--coral)}
+.detail{display:grid;grid-template-columns:1fr;gap:28px;padding-bottom:48px}
+@media (min-width:760px){.detail{grid-template-columns:1.1fr 1fr}}
+.stage{aspect-ratio:1/1;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:grid;place-items:center}
+.stage img{width:100%;height:100%;object-fit:contain}
+.stage svg{width:40%;height:40%}
+.dinfo h2{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+.dinfo .price{font-size:1.6rem;margin-bottom:16px;display:block}
+.dinfo p{max-width:52ch}
+.dinfo ul{padding-inline-start:20px;margin:16px 0 0}
+.dinfo li{margin-bottom:6px}
+.dinfo .add{margin-top:22px;font-size:1.05rem;padding:12px 30px;width:auto}
+
+#cartBack{position:fixed;inset:0;background:rgba(60,30,10,.35);z-index:20}
+#cartPanel{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(400px,100%);background:var(--surface);z-index:21;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;box-shadow:0 0 30px rgba(0,0,0,.2)}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.chead h2{font:800 1.5rem "Bricolage Grotesque",system-ui,sans-serif;margin:0}
+#cartClose{font:500 .9rem "DM Sans",system-ui,sans-serif;border:2px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;border-radius:var(--r-pill);cursor:pointer}
+.clist{list-style:none;padding:0;margin:0}
+.crow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cname span{display:block;color:var(--muted);font-size:.9rem}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}
+.qty button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.rm{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font:inherit;font-size:.9rem}
+.ctotal{display:flex;justify-content:space-between;font-size:1.2rem;padding:18px 0;font-weight:700}
+.send{display:block;width:100%;border:0;text-align:center;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:500;padding:12px;border-radius:var(--r-pill);cursor:pointer;font-size:1rem}
+.send:hover{background:var(--coral)}
+.send:disabled{opacity:.6;cursor:not-allowed}
+.cempty{color:var(--muted);padding:24px 0;text-align:center}
+
+.cotitle{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 20px}
+.cogrid{display:grid;grid-template-columns:1fr;gap:28px;padding-bottom:48px}
+@media (min-width:760px){.cogrid{grid-template-columns:1.2fr 1fr}}
+#coform label{display:block;margin-bottom:14px;font-weight:500}
+#coform input,#coform textarea,#coform select{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit}
+#coform input:focus,#coform textarea:focus,#coform select:focus{outline:3px solid var(--coral);border-color:var(--cobalt)}
+.err{color:#C62828;margin:0 0 12px;font-weight:500}
+.osum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;align-self:start}
+.osum h3{margin:0 0 10px;font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
+.osum ul{list-style:none;padding:0;margin:0}
+.osum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dlv{border:2px solid var(--line);border-radius:var(--r-sm);margin:0 0 14px;padding:10px 14px}
+.dlv legend{font-weight:500;padding:0 6px}
+#coform .dlv label{margin:6px 0;font-weight:400}
+#coform .dlv input{display:inline-block;width:26px;height:26px;margin:0 8px;accent-color:var(--cobalt)}
+
+footer{background:linear-gradient(135deg,#FFE3C7,#FFD1B0);border-top:0;border-radius:var(--r-xl) var(--r-xl) 0 0;margin-top:24px;padding:44px 0 52px}
+footer h2{font:800 1.6rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+footer p{margin:0;color:#5B3A28;max-width:50ch}
+footer a{display:inline-block;margin-top:12px;background:var(--cobalt);color:#fff;padding:10px 20px;border-radius:var(--r-pill);text-decoration:none;font-weight:500}
+footer a:hover{background:var(--coral)}
+
+html[lang="ar"] body,html[lang="ar"] body *{font-family:"Noto Sans Arabic",system-ui,sans-serif}
+html[lang="ar"] body h1,html[lang="ar"] body h2{font-family:"Bricolage Grotesque","Noto Sans Arabic",system-ui,sans-serif;letter-spacing:0}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card:hover{transform:none}}
+
+@media (max-width:700px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .brand{font-size:1.3rem}
+  header.hero h1{font-size:2.8rem}
+  #cartBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(448px,calc(100% - 32px));z-index:18;border-radius:16px;padding:15px;font-size:1.05rem;box-shadow:0 10px 24px rgba(217,72,15,.35)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .art{height:150px}
+  .info{padding:12px}
+  .info h2{font-size:.95rem}
+  .info p{font-size:.8rem}
+  .card .price{font-size:1.05rem}
+  .tag{display:none}
+  .card .add{padding:9px 10px;font-size:.85rem}
+  #cartPanel{width:100%}
+  footer{border-radius:20px 20px 0 0}
+  .filters{margin:16px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog">Skip to catalog</a>
+
+<div class="langbar">
+  <div class="wrap navin">
+    <a class="brand" href="#">AH23</a>
+    <div class="langright">
+      <select id="langSel" aria-label="Language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+      </select>
+      <select id="curSel" aria-label="Currency"></select>
+      <button type="button" id="cartBtn" class="cartbtn" aria-live="polite"></button>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <h1>AH23</h1>
+  <p id="tagline">Headphones, chargers and more. Browse the collection and message us to order.</p>
+</header>
+
+<main class="wrap" id="catalog">
+  <div class="searchrow" id="searchrow">
+    <label class="srch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" aria-label="Search products">
+    </label>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+  <section id="detail" hidden></section>
+  <section id="checkout" hidden></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 id="thanks">Thanks for your visit</h2>
+    <p><span id="contact">Tell us your phone model and the item you like. Contact:</span> <a href="mailto:barcaabdo611@gmail.com">barcaabdo611@gmail.com</a></p>
+  </div>
+</footer>
+
+<div id="cartBack" hidden></div>
+<aside id="cartPanel" hidden></aside>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+var SHOP_EMAIL     = "barcaabdo611@gmail.com";
+var WEB3FORMS_KEY  = "40d1a6c7-d0d7-4cc5-8c13-9bfafcb82b88";
+
+var CURRENCIES = {
+  dzd: { symbol:"DA", rate:1,     decimals:0, before:false },
+  eur: { symbol:"€",  rate:1/145, decimals:2, before:true  },
+  usd: { symbol:"$",  rate:1/135, decimals:2, before:true  }
+};
+
+var LANGS = {
+  en: {
+    cart:"Cart", empty:"Your cart is empty", total:"Total",
+    send:"Send order by email", shop:"Shop", search:"Search products",
+    addToCart:"Add to cart", back:"← Back", all:"All",
+    name:"Full name", phone:"Phone", wilaya:"Wilaya", commune:"Commune",
+    address:"Address", delivery:"Delivery", office:"Office pickup", home:"Home delivery",
+    note:"Order notes (optional)", placeOrder:"Place order",
+    errName:"Please enter your name", errPhone:"Please enter a phone number",
+    errWilaya:"Please enter your wilaya", errEmpty:"Your cart is empty",
+    thanks:"Thanks for your visit",
+    contact:"Tell us your phone model and the item you like. Contact:",
+    tagline:"Headphones, chargers and more. Browse the collection and message us to order.",
+    summary:"Order summary", qty:"Qty", remove:"Remove",
+    sending:"Sending…", orderSent:"Order sent!",
+    orderThanks:"Thank you, {name}. We received your order and will contact you at {phone}.",
+    sendErr:"Could not send order. Please try again.",
+    netErr:"Network error. Please try again."
+  },
+  fr: {
+    cart:"Panier", empty:"Votre panier est vide", total:"Total",
+    send:"Envoyer la commande par email", shop:"Boutique", search:"Rechercher des produits",
+    addToCart:"Ajouter au panier", back:"← Retour", all:"Tous",
+    name:"Nom complet", phone:"Téléphone", wilaya:"Wilaya", commune:"Commune",
+    address:"Adresse", delivery:"Livraison", office:"Bureau (StopDesk)", home:"À domicile",
+    note:"Remarques (optionnel)", placeOrder:"Passer la commande",
+    errName:"Veuillez entrer votre nom", errPhone:"Veuillez entrer un numéro de téléphone",
+    errWilaya:"Veuillez entrer votre wilaya", errEmpty:"Votre panier est vide",
+    thanks:"Merci de votre visite",
+    contact:"Donnez-nous le modèle de votre téléphone et l'article. Contact :",
+    tagline:"Casques, chargeurs et plus. Parcourez la collection et commandez par message.",
+    summary:"Résumé", qty:"Qté", remove:"Supprimer",
+    sending:"Envoi…", orderSent:"Commande envoyée !",
+    orderThanks:"Merci, {name}. Nous avons reçu votre commande et vous contacterons au {phone}.",
+    sendErr:"Impossible d'envoyer la commande. Réessayez.",
+    netErr:"Erreur réseau. Réessayez."
+  },
+  ar: {
+    cart:"السلة", empty:"سلة المشتريات فارغة", total:"المجموع",
+    send:"إرسال الطلب بالبريد", shop:"تسوق", search:"ابحث عن منتج",
+    addToCart:"أضف إلى السلة", back:"← رجوع", all:"الكل",
+    name:"الاسم الكامل", phone:"الهاتف", wilaya:"الولاية", commune:"البلدية",
+    address:"العنوان", delivery:"التوصيل", office:"مكتب التوصيل", home:"توصيل للمنزل",
+    note:"ملاحظات (اختياري)", placeOrder:"تأكيد الطلب",
+    errName:"الرجاء إدخال الاسم", errPhone:"الرجاء إدخال رقم الهاتف",
+    errWilaya:"الرجاء إدخال الولاية", errEmpty:"السلة فارغة",
+    thanks:"شكراً لزيارتك",
+    contact:"أخبرنا بطراز هاتفك والمنتج الذي تريده. اتصل بنا:",
+    tagline:"سماعات وشواحن والمزيد. تصفح المجموعة وأرسل لنا الطلب.",
+    summary:"ملخص الطلب", qty:"الكمية", remove:"حذف",
+    sending:"جارٍ الإرسال…", orderSent:"تم إرسال الطلب!",
+    orderThanks:"شكراً {name}. استلمنا طلبك وسنتصل بك على {phone}.",
+    sendErr:"تعذر إرسال الطلب. أعد المحاولة.",
+    netErr:"خطأ في الشبكة. أعد المحاولة."
+  }
+};
+
+/* ============================================================
+   CATEGORIES + ICONS
+   ============================================================ */
+var icons = {
+  Cases:'<svg viewBox="0 0 96 96"><rect x="26" y="8" width="44" height="80" rx="10" fill="#fff"/><rect x="33" y="15" width="18" height="18" rx="5" fill="#1B2233"/><circle cx="42" cy="24" r="4" fill="#fff"/></svg>',
+  Chargers:'<svg viewBox="0 0 96 96"><rect x="24" y="20" width="48" height="56" rx="10" fill="#fff"/><rect x="36" y="6" width="6" height="16" fill="#fff"/><rect x="54" y="6" width="6" height="16" fill="#fff"/><path d="M52 34 40 54h10l-4 16 14-22H50z" fill="#1B2233"/></svg>',
+  Cables:'<svg viewBox="0 0 96 96"><rect x="10" y="38" width="18" height="20" rx="4" fill="#fff"/><path d="M28 48h10c14 0 8 24 22 24h8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="68" y="62" width="18" height="20" rx="4" fill="#fff"/></svg>',
+  Audio:'<svg viewBox="0 0 96 96"><circle cx="32" cy="34" r="14" fill="#fff"/><rect x="40" y="38" width="8" height="40" rx="4" fill="#fff"/><circle cx="66" cy="34" r="14" fill="#fff"/><rect x="74" y="38" width="8" height="40" rx="4" fill="#fff"/></svg>',
+  Stands:'<svg viewBox="0 0 96 96"><rect x="30" y="10" width="36" height="58" rx="7" fill="#fff" transform="rotate(-12 48 40)"/><rect x="14" y="76" width="68" height="10" rx="5" fill="#fff"/></svg>',
+  Protectors:'<svg viewBox="0 0 96 96"><rect x="24" y="8" width="48" height="80" rx="9" fill="none" stroke="#fff" stroke-width="6"/><path d="M34 70 58 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
+  PowerBanks:'<svg viewBox="0 0 96 96"><rect x="22" y="8" width="52" height="80" rx="12" fill="#fff"/><rect x="36" y="18" width="24" height="6" rx="3" fill="#33231A"/><path d="M52 34 40 54h9l-4 16 14-22h-9z" fill="#33231A"/></svg>',
+  Grooming:'<svg viewBox="0 0 96 96"><rect x="34" y="6" width="28" height="68" rx="12" fill="#fff"/><circle cx="48" cy="30" r="6" fill="#33231A"/><rect x="38" y="74" width="20" height="10" rx="2" fill="#fff"/></svg>'
+};
+var colors = {
+  Cases:'#F26B38', Chargers:'#E85D4A', Cables:'#F2A33A', Audio:'#F2994A',
+  Stands:'#F7B538', Protectors:'#FF8A65', PowerBanks:'#E9803F', Grooming:'#D9822B'
+};
+
+/* ============================================================
+   PRODUCTS  (prices in DZD — the base currency)
+   ============================================================ */
+var PRODUCTS = [
+  { id:"hoco-m105", name:"Hoco M105 Gaming Earphones", cat:"Audio",     price:2500,  tag:"Bestseller",
+    desc:"In-ear gaming earphones with mic and deep bass.",
+    features:["3.5 mm jack","Built-in mic","Deep bass","Tangle-free cable"] },
+  { id:"hoco-m101", name:"Hoco M101 Wired Earphones",  cat:"Audio",     price:1200,  tag:"",
+    desc:"Everyday wired earphones, clear sound.",
+    features:["3.5 mm jack","Inline mic"] },
+  { id:"sony-wh-ch", name:"Wireless Over-Ear Headphones", cat:"Audio",  price:8900,  tag:"Premium",
+    desc:"Comfortable over-ear headphones with long battery.",
+    features:["Bluetooth 5.3","30 h battery","Foldable"] },
+  { id:"anker-20w", name:"Anker 20W USB-C Charger",    cat:"Chargers",  price:2800,  tag:"",
+    desc:"Compact fast charger for modern phones.",
+    features:["20 W PD","USB-C","Fast charge"] },
+  { id:"generic-65w", name:"65W GaN Charger",          cat:"Chargers",  price:5200,  tag:"New",
+    desc:"High-power GaN charger for laptop and phone.",
+    features:["65 W","2× USB-C + 1× USB-A","GaN"] },
+  { id:"cable-usbc", name:"USB-C to USB-C Cable (1 m)", cat:"Cables",   price:900,   tag:"",
+    desc:"Durable braided cable, 60 W.",
+    features:["1 m","60 W","Braided"] },
+  { id:"cable-lightning", name:"Lightning Cable (1 m)", cat:"Cables",   price:1100,  tag:"",
+    desc:"MFi-style cable for iPhone.",
+    features:["1 m","Fast charge"] },
+  { id:"case-silicone", name:"Silicone Phone Case",     cat:"Cases",    price:1400,  tag:"",
+    desc:"Soft silicone case with raised camera lip.",
+    features:["Shockproof","Anti-fingerprint","Many colors"] },
+  { id:"case-clear", name:"Clear TPU Case",             cat:"Cases",    price:1200,  tag:"",
+    desc:"Transparent case that shows your phone design.",
+    features:["Transparent","Anti-yellowing"] },
+  { id:"protector-glass", name:"Tempered Glass Protector", cat:"Protectors", price:800, tag:"",
+    desc:"9H tempered glass screen protector.",
+    features:["9H hardness","Anti-scratch","Case-friendly"] },
+  { id:"stand-desk", name:"Desk Phone Stand",           cat:"Stands",   price:1600,  tag:"",
+    desc:"Adjustable aluminum desk stand.",
+    features:["Aluminum","Adjustable angle","Foldable"] },
+  { id:"pb-10000", name:"Power Bank 10 000 mAh",        cat:"PowerBanks", price:3800, tag:"",
+    desc:"Slim power bank with dual output.",
+    features:["10 000 mAh","USB-C + USB-A","Fast charge"] },
+  { id:"pb-20000", name:"Power Bank 20 000 mAh",        cat:"PowerBanks", price:5900, tag:"Bestseller",
+    desc:"High-capacity power bank for travel.",
+    features:["20 000 mAh","22.5 W","LED display"] },
+  { id:"trimmer-mini", name:"Mini Hair Trimmer",        cat:"Grooming", price:2200,  tag:"",
+    desc:"Pocket-size trimmer for beard and hair.",
+    features:["USB-C","Rechargeable","Compact"] }
+];
+
+/* ============================================================
+   STATE + STORAGE
+   ============================================================ */
+var state = { lang:"en", cur:"dzd", filter:"all", q:"", cart:[], detailId:null };
+var LS = {
+  get:function(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function t(key){ return (LANGS[state.lang] && LANGS[state.lang][key]) || key; }
+function fmt(str, vars){
+  return str.replace(/\{(\w+)\}/g, function(_, k){ return vars[k] != null ? vars[k] : ""; });
+}
+function productById(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function money(dzd){
+  var c = CURRENCIES[state.cur];
+  var v = dzd * c.rate;
+  var s = c.decimals === 0 ? Math.round(v).toLocaleString("fr-FR") : v.toFixed(c.decimals);
+  return c.before ? c.symbol + s : s + " " + c.symbol;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+function artFor(p){
+  var ic = icons[p.cat] || icons.Chargers;
+  return '<div class="art" style="background:' + (colors[p.cat] || '#E9803F') + '">' + ic + '</div>';
+}
+function $id(id){ return document.getElementById(id); }
+
+/* ============================================================
+   RENDER: FILTERS
+   ============================================================ */
+function renderFilters(){
+  var cats = ["all"];
+  PRODUCTS.forEach(function(p){ if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
+  var html = "";
+  cats.forEach(function(c){
+    var label = c==="all" ? t("all") : c;
+    html += '<button type="button" data-cat="' + c + '" aria-pressed="' + (state.filter===c) + '">' + escapeHtml(label) + '</button>';
+  });
+  $id("filters").innerHTML = html;
+}
+
+/* ============================================================
+   RENDER: GRID
+   ============================================================ */
+function renderGrid(){
+  var grid = $id("grid");
+  var q = state.q.trim().toLowerCase();
+  var list = PRODUCTS.filter(function(p){
+    if(state.filter !== "all" && p.cat !== state.filter) return false;
+    if(!q) return true;
+    return (p.name + " " + p.desc + " " + p.cat).toLowerCase().indexOf(q) >= 0;
+  });
+  if(list.length === 0){ grid.innerHTML = '<p class="empty">No products found.</p>'; return; }
+  var html = "";
+  list.forEach(function(p){
+    html +=
+      '<article class="card">' +
+        artFor(p) +
+        '<div class="info">' +
+          '<h2><a href="#product/' + p.id + '" data-id="' + p.id + '">' + escapeHtml(p.name) + '</a></h2>' +
+          '<p>' + escapeHtml(p.desc) + '</p>' +
+          '<div class="row">' +
+            '<span class="price">' + money(p.price) + '</span>' +
+            (p.tag ? '<span class="tag">' + escapeHtml(p.tag) + '</span>' : '') +
+          '</div>' +
+          '<button type="button" class="add" data-add="' + p.id + '">' + t("addToCart") + '</button>' +
+        '</div>' +
+      '</article>';
+  });
+  grid.innerHTML = html;
+}
+
+/* ============================================================
+   RENDER: DETAIL
+   ============================================================ */
+function renderDetail(id){
+  var p = productById(id);
+  var el = $id("detail");
+  if(!p){ el.hidden = true; return; }
+  el.hidden = false;
+  $id("grid").hidden = true;
+  $id("filters").hidden = true;
+  $id("searchrow").hidden = true;
+  $id("checkout").hidden = true;
+  var ic = icons[p.cat] || icons.Chargers;
+  var feats = (p.features||[]).map(function(f){ return '<li>' + escapeHtml(f) + '</li>'; }).join("");
+  el.innerHTML =
+    '<a class="back" href="#catalog" data-back>' + t("back") + '</a>' +
+    '<div class="detail">' +
+      '<div>' +
+        '<div class="stage" style="background:' + (colors[p.cat]||'#E9803F') + '">' + ic + '</div>' +
+      '</div>' +
+      '<div class="dinfo">' +
+        '<h2>' + escapeHtml(p.name) + '</h2>' +
+        '<span class="price">' + money(p.price) + '</span>' +
+        '<p>' + escapeHtml(p.desc) + '</p>' +
+        (feats ? '<ul>' + feats + '</ul>' : '') +
+        '<button type="button" class="add" data-add="' + p.id + '">' + t("addToCart") + '</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function showCatalog(){
+  $id("detail").hidden = true;
+  $id("checkout").hidden = true;
+  $id("grid").hidden = false;
+  $id("filters").hidden = false;
+  $id("searchrow").hidden = false;
+}
+
+/* ============================================================
+   RENDER: CART
+   ============================================================ */
+function cartCount(){ return state.cart.reduce(function(n,i){ return n + i.qty; }, 0); }
+function cartTotalDZD(){
+  return state.cart.reduce(function(s, it){
+    var p = productById(it.id); return s + (p ? p.price * it.qty : 0);
+  }, 0);
+}
+function renderCartButton(){
+  var n = cartCount();
+  $id("cartBtn").textContent = t("cart") + (n ? " (" + n + ")" : "");
+}
+
+function renderCart(){
+  var panel = $id("cartPanel");
+  if(state.cart.length === 0){
+    panel.innerHTML =
+      '<div class="chead"><h2>' + t("cart") + '</h2><button type="button" id="cartClose">✕</button></div>' +
+      '<p class="cempty">' + t("empty") + '</p>';
+  } else {
+    var rows = "";
+    state.cart.forEach(function(it){
+      var p = productById(it.id); if(!p) return;
+      rows +=
+        '<li class="crow">' +
+          '<div class="cname">' + escapeHtml(p.name) + '<span>' + money(p.price) + '</span></div>' +
+          '<div class="qty">' +
+            '<button type="button" data-dec="' + p.id + '" aria-label="-">−</button>' +
+            '<span>' + it.qty + '</span>' +
+            '<button type="button" data-inc="' + p.id + '" aria-label="+">+</button>' +
+          '</div>' +
+          '<button type="button" class="rm" data-rm="' + p.id + '">' + t("remove") + '</button>' +
+        '</li>';
+    });
+    panel.innerHTML =
+      '<div class="chead"><h2>' + t("cart") + '</h2><button type="button" id="cartClose">✕</button></div>' +
+      '<ul class="clist">' + rows + '</ul>' +
+      '<div class="ctotal"><span>' + t("total") + '</span><span>' + money(cartTotalDZD()) + '</span></div>' +
+      '<button type="button" class="send" id="toCheckout">' + t("send") + '</button>';
+  }
+}
+
+function openCart(){ renderCart(); $id("cartBack").hidden = false; $id("cartPanel").hidden = false; }
+function closeCart(){ $id("cartBack").hidden = true; $id("cartPanel").hidden = true; }
+
+function addToCart(id){
+  var found = false;
+  for(var i=0;i<state.cart.length;i++){
+    if(state.cart[i].id === id){ state.cart[i].qty++; found = true; break; }
+  }
+  if(!found) state.cart.push({id:id, qty:1});
+  saveCart(); renderCartButton(); openCart();
+}
+function decFromCart(id){
+  for(var i=0;i<state.cart.length;i++){
+    if(state.cart[i].id === id){
+      state.cart[i].qty--;
+      if(state.cart[i].qty <= 0) state.cart.splice(i,1);
+      break;
+    }
+  }
+  saveCart(); renderCartButton(); renderCart();
+}
+function incFromCart(id){
+  for(var i=0;i<state.cart.length;i++){
+    if(state.cart[i].id === id){ state.cart[i].qty++; break; }
+  }
+  saveCart(); renderCartButton(); renderCart();
+}
+function rmFromCart(id){
+  state.cart = state.cart.filter(function(i){ return i.id !== id; });
+  saveCart(); renderCartButton(); renderCart();
+}
+function saveCart(){ LS.set("ah23_cart", state.cart); }
+
+/* ============================================================
+   CHECKOUT — sends order automatically to barcaabdo611@gmail.com
+   After success → full congratulations screen (customer stays on it)
+   ============================================================ */
+function renderCheckout(){
+  var el = $id("checkout");
+  el.hidden = false;
+  $id("grid").hidden = true;
+  $id("filters").hidden = true;
+  $id("searchrow").hidden = true;
+  $id("detail").hidden = true;
+
+  var rows = "";
+  state.cart.forEach(function(it){
+    var p = productById(it.id); if(!p) return;
+    rows += '<li><span>' + escapeHtml(p.name) + ' × ' + it.qty + '</span><span>' + money(p.price*it.qty) + '</span></li>';
+  });
+
+  el.innerHTML =
+    '<a class="back" href="#catalog" data-back>' + t("back") + '</a>' +
+    '<h2 class="cotitle">' + t("summary") + '</h2>' +
+    '<div class="cogrid">' +
+      '<form id="coform" novalidate>' +
+        '<p class="err" id="coerr" hidden></p>' +
+        '<label>' + t("name") + '<input name="name" required autocomplete="name"></label>' +
+        '<label>' + t("phone") + '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>' +
+        '<label>' + t("wilaya") + '<input name="wilaya" required></label>' +
+        '<label>' + t("commune") + '<input name="commune"></label>' +
+        '<fieldset class="dlv">' +
+          '<legend>' + t("delivery") + '</legend>' +
+          '<label><input type="radio" name="delivery" value="office" checked>' + t("office") + '</label>' +
+          '<label><input type="radio" name="delivery" value="home">' + t("home") + '</label>' +
+        '</fieldset>' +
+        '<label>' + t("note") + '<textarea name="note" rows="3"></textarea></label>' +
+        '<button type="submit" class="send">' + t("placeOrder") + '</button>' +
+      '</form>' +
+      '<aside class="osum">' +
+        '<h3>' + t("summary") + '</h3>' +
+        '<ul>' + rows + '</ul>' +
+        '<div class="ctotal"><span>' + t("total") + '</span><span>' + money(cartTotalDZD()) + '</span></div>' +
+      '</aside>' +
+    '</div>';
+
+  var form = $id("coform");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $id("coerr");
+    err.hidden = true;
+
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim();
+    var wilaya = form.wilaya.value.trim();
+    var commune = form.commune.value.trim();
+    var note = form.note.value.trim();
+    var delivery = (form.querySelector('input[name="delivery"]:checked')||{}).value || "office";
+
+    if(state.cart.length === 0){ err.textContent = t("errEmpty"); err.hidden = false; return; }
+    if(!name){ err.textContent = t("errName"); err.hidden = false; return; }
+    if(!phone){ err.textContent = t("errPhone"); err.hidden = false; return; }
+    if(!wilaya){ err.textContent = t("errWilaya"); err.hidden = false; return; }
+
+    var lines = [];
+    lines.push("AH23 order");
+    lines.push("-----------------");
+    lines.push("Name: " + name);
+    lines.push("Phone: " + phone);
+    lines.push("Wilaya: " + wilaya);
+    if(commune) lines.push("Commune: " + commune);
+    lines.push("Delivery: " + (delivery === "home" ? "Home delivery" : "Office pickup"));
+    lines.push("-----------------");
+    state.cart.forEach(function(it){
+      var p = productById(it.id); if(!p) return;
+      lines.push(p.name + " × " + it.qty + " = " + money(p.price * it.qty));
+    });
+    lines.push("-----------------");
+    lines.push("TOTAL: " + money(cartTotalDZD()));
+    if(note) lines.push("Note: " + note);
+    lines.push("");
+    lines.push("Sent from AH23 website");
+
+    var orderNumber = "AH23-" + Date.now().toString().slice(-6);
+    var subject = "AH23 order — " + name + " — " + phone;
+    var body = lines.join("\n");
+
+    var orderSummary = {
+      number: orderNumber,
+      name: name, phone: phone, wilaya: wilaya, commune: commune,
+      delivery: delivery, total: money(cartTotalDZD()),
+      items: state.cart.slice()
+    };
+
+    var payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: subject,
+      from_name: "AH23 Shop",
+      name: name,
+      phone: phone,
+      wilaya: wilaya,
+      commune: commune || "-",
+      delivery: (delivery === "home" ? "Home delivery" : "Office pickup"),
+      total: orderSummary.total,
+      order_number: orderNumber,
+      order: body,
+      note: note || "-"
+    };
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = t("sending"); }
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      if(data && data.success){
+        state.cart = [];
+        saveCart();
+        renderCartButton();
+        showCongrats(orderSummary);
+      } else {
+        if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = t("placeOrder"); }
+        err.textContent = t("sendErr");
+        err.hidden = false;
+      }
+    })
+    .catch(function(){
+      if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = t("placeOrder"); }
+      err.textContent = t("netErr");
+      err.hidden = false;
+    });
+  });
+}
+
+/* ============================================================
+   CONGRATULATIONS SCREEN (shown to the customer after order)
+   ============================================================ */
+function showCongrats(order){
+  var el = $id("checkout");
+  el.hidden = false;
+  $id("grid").hidden = true;
+  $id("filters").hidden = true;
+  $id("searchrow").hidden = true;
+  $id("detail").hidden = true;
+
+  var itemsHtml = "";
+  order.items.forEach(function(it){
+    var p = productById(it.id); if(!p) return;
+    itemsHtml +=
+      '<li style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #F0DCC6">' +
+        '<span>' + escapeHtml(p.name) + ' × ' + it.qty + '</span>' +
+        '<span>' + money(p.price * it.qty) + '</span>' +
+      '</li>';
+  });
+
+  el.innerHTML =
+    '<div style="text-align:center;max-width:560px;margin:24px auto 0;padding:36px 24px;' +
+      'background:#fff;border-radius:20px;box-shadow:0 4px 10px rgba(120,60,20,.08),0 18px 36px rgba(120,60,20,.14)">' +
+      '<div style="font-size:64px;line-height:1;margin-bottom:12px">🎉</div>' +
+      '<h1 style="font:800 clamp(1.8rem,5vw,2.6rem)/1.1 \'Bricolage Grotesque\',system-ui,sans-serif;' +
+        'margin:0 0 8px;color:#33231A">' + t("orderSent") + '</h1>' +
+      '<p style="color:#7A6454;font-size:1.05rem;margin:0 0 8px">' +
+        fmt(t("orderThanks"), { name: escapeHtml(order.name), phone: escapeHtml(order.phone) }) +
+      '</p>' +
+      '<p style="color:#7A6454;font-size:.95rem;margin:0 0 20px">' +
+        'Order number: <strong>' + escapeHtml(order.number) + '</strong>' +
+      '</p>' +
+      '<div style="text-align:left;background:#FFF6EC;border-radius:14px;padding:16px 18px;margin-bottom:20px">' +
+        '<h3 style="font:800 1.05rem \'Bricolage Grotesque\',system-ui,sans-serif;margin:0 0 10px;color:#33231A">' +
+          t("summary") +
+        '</h3>' +
+        '<ul style="list-style:none;padding:0;margin:0;font-size:.95rem">' + itemsHtml + '</ul>' +
+        '<div style="display:flex;justify-content:space-between;font-weight:700;padding-top:12px;font-size:1.1rem;color:#33231A">' +
+          '<span>' + t("total") + '</span><span>' + escapeHtml(order.total) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<p style="color:#7A6454;font-size:.9rem;margin:0 0 20px">' +
+        'We will contact you shortly on ' + escapeHtml(order.phone) + ' to confirm delivery.' +
+      '</p>' +
+      '<a href="#catalog" class="back" data-back style="margin:0">' + t("shop") + ' →</a>' +
+    '</div>';
+}
+
+/* ============================================================
+   RENDER ALL
+   ============================================================ */
+function renderAll(){
+  renderFilters();
+  renderGrid();
+  renderCartButton();
+  if(state.detailId) renderDetail(state.detailId);
+  else showCatalog();
+}
+
+/* ============================================================
+   LANGUAGE / CURRENCY
+   ============================================================ */
+function applyLang(){
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir  = (state.lang === "ar") ? "rtl" : "ltr";
+  var tag = $id("tagline");  if(tag) tag.textContent = t("tagline");
+  var th  = $id("thanks");   if(th)  th.textContent = t("thanks");
+  var ct  = $id("contact");  if(ct)  ct.textContent = t("contact");
+  $id("langSel").value = state.lang;
+  renderAll();
+  if($id("cartPanel").hidden === false) renderCart();
+  if(!$id("checkout").hidden) renderCheckout();
+}
+
+function applyCurrency(){
+  $id("curSel").value = state.cur;
+  renderAll();
+  if($id("cartPanel").hidden === false) renderCart();
+  if(!$id("checkout").hidden) renderCheckout();
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+document.addEventListener("click", function(e){
+  var el = e.target;
+
+  var add = el.closest && el.closest("[data-add]");
+  if(add){ e.preventDefault(); addToCart(add.getAttribute("data-add")); return; }
+
+  var fb = el.closest && el.closest("#filters button");
+  if(fb){ state.filter = fb.getAttribute("data-cat"); renderFilters(); renderGrid(); return; }
+
+  if(el.id === "cartBtn"){ openCart(); return; }
+  if(el.id === "cartBack" || el.id === "cartClose"){ closeCart(); return; }
+
+  if(el.matches && el.matches("[data-inc]")){ incFromCart(el.getAttribute("data-inc")); return; }
+  if(el.matches && el.matches("[data-dec]")){ decFromCart(el.getAttribute("data-dec")); return; }
+  if(el.matches && el.matches("[data-rm]")){ rmFromCart(el.getAttribute("data-rm")); return; }
+
+  if(el.id === "toCheckout"){
+    if(state.cart.length === 0) return;
+    closeCart();
+    renderCheckout();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+
+  var back = el.closest && el.closest("[data-back]");
+  if(back){
+    e.preventDefault();
+    state.detailId = null;
+    showCatalog();
+    if(location.hash !== "#catalog"){
+      try { history.replaceState(null, "", "#catalog"); }
+      catch(err2){ location.hash = "#catalog"; }
+    }
+    renderAll();
+    return;
+  }
+
+  var plink = el.closest && el.closest("a[data-id]");
+  if(plink){
+    e.preventDefault();
+    state.detailId = plink.getAttribute("data-id");
+    renderDetail(state.detailId);
+    if(location.hash !== "#product/" + state.detailId){
+      try { history.replaceState(null, "", "#product/" + state.detailId); }
+      catch(err2){ location.hash = "#product/" + state.detailId; }
+    }
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+});
+
+document.addEventListener("input", function(e){
+  if(e.target && e.target.id === "q"){
+    state.q = e.target.value;
+    renderGrid();
+  }
+});
+
+document.addEventListener("change", function(e){
+  if(e.target && e.target.id === "langSel"){
+    state.lang = e.target.value;
+    LS.set("ah23_lang", state.lang);
+    applyLang();
+  }
+  if(e.target && e.target.id === "curSel"){
+    state.cur = e.target.value;
+    LS.set("ah23_cur", state.cur);
+    applyCurrency();
+  }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  var curSel = $id("curSel");
+  curSel.innerHTML =
+    '<option value="dzd">DZD — DA</option>' +
+    '<option value="eur">EUR — €</option>' +
+    '<option value="usd">USD — $</option>';
+
+  state.cur  = LS.get("ah23_cur",  "dzd");
+  state.lang = LS.get("ah23_lang", "en");
+  state.cart = LS.get("ah23_cart", []);
+  if(!CURRENCIES[state.cur]) state.cur = "dzd";
+  if(!LANGS[state.lang]) state.lang = "en";
+
+  $id("curSel").value = state.cur;
+  $id("langSel").value = state.lang;
+
+  function routeFromHash(){
+    var h = location.hash || "";
+    if(h.indexOf("#product/") === 0){
+      var id = h.substring("#product/".length);
+      var p = productById(id);
+      if(p){ state.detailId = id; renderDetail(id); return; }
+    }
+    state.detailId = null;
+    showCatalog();
+    renderAll();
+  }
+  window.addEventListener("hashchange", routeFromHash);
+
+  applyLang();
+  routeFromHash();
+})();
+</script>
+</body>
+</html>
